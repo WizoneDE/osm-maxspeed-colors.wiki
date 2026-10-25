@@ -1,0 +1,1 @@
+OSM Maxspeed Colors · [Repository](https://github.com/WizoneDE/osm-maxspeed-colors) · [Releases](https://github.com/WizoneDE/osm-maxspeed-colors/releases) · [Issues](https://github.com/WizoneDE/osm-maxspeed-colors/issues) · Code: MIT · German traffic signs: public domain · Country defaults: OSM wiki, CC BY-SA 2.0
