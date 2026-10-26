@@ -35,6 +35,7 @@ Alle Tags, die die Erweiterung liest, und was sie damit macht. Sie schreibt kein
 | `bicycle_road`, `cyclestreet` | Fahrradstraße, Zeichen 244.1. |
 | `access`, `vehicle`, `motor_vehicle`, `motorcar` | Beschränkte Zufahrt → fehlendes Limit auf Grau; freigegebene Fahrradstraßen. |
 | `oneway` | Einbahnstraßen und die Reihenfolge der Spuren. |
+| `lanes`, `lanes:forward`, `lanes:backward`, `turn:lanes`, `turn:lanes:forward`, `turn:lanes:backward` | Fahrstreifen je Richtung für die [Standardwerte](Standardwerte#fahrstreifen-je-richtung); Abbiege- und Einfädelspuren zählen nicht. |
 
 ## Tipps zum Taggen
 

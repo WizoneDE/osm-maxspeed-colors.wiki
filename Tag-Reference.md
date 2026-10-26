@@ -35,6 +35,7 @@ All tags the extension reads, and what it does with them. It never writes tags.
 | `bicycle_road`, `cyclestreet` | Bicycle road, sign 244.1. |
 | `access`, `vehicle`, `motor_vehicle`, `motorcar` | Restricted access → missing limit drawn on grey; opened bicycle roads. |
 | `oneway` | One-way roads and the order of lanes. |
+| `lanes`, `lanes:forward`, `lanes:backward`, `turn:lanes`, `turn:lanes:forward`, `turn:lanes:backward` | Lanes per direction for the [country defaults](Country-Defaults#lanes-per-direction); turn and merging lanes do not count. |
 
 ## Tagging tips
 

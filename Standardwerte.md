@@ -4,8 +4,9 @@
 
 Fehlt an einer Straße `maxspeed`, bleibt die Linie „fehlt“ (rote Striche). Zusätzlich zeigt
 ein **graues Schild**, was das Gesetz des Landes für diese Straßenart vorsieht, in
-Deutschland z. B. 50 innerorts und 100 außerorts. Die Maus darüber nennt Land und
-Straßenart. Ein getaggtes `maxspeed` geht immer vor.
+Deutschland z. B. 50 innerorts und 100 außerorts. Die Maus darüber nennt Land, Straßenart
+und die Tags, an denen die Straßenart erkannt wurde (z. B. „erkannt an:
+zone:traffic=DE:rural“). Ein getaggtes `maxspeed` geht immer vor.
 
 Das graue Schild ist ein Hinweis, kein Wert: Es färbt die Linie nicht und ist kein Grund,
 `maxspeed` nicht zu taggen. Es lässt sich in den [Einstellungen](Einstellungen) abschalten.
@@ -24,7 +25,7 @@ Referenzimplementierung dieses Projekts.
 Die Zeile „living street“ der Tabelle bestimmt auch, was `highway=living_street` ohne
 `maxspeed` bedeutet (siehe [Schilder](Schilder#verkehrsberuhigte-bereiche-je-land)).
 
-Version 0.4.0 enthält die Wiki-Revision 3108406. Die Wiki-Seite wird monatlich geprüft,
+Version 0.5.0 enthält die Wiki-Revision 3108406. Die Wiki-Seite wird monatlich geprüft,
 siehe [Entwicklung](Entwicklung).
 
 ## Innerorts oder außerorts: wird nie geschätzt
@@ -45,6 +46,25 @@ bekommen eins, weil ihr Limit nicht davon abhängt.
 
 Das ist Absicht: Ein graues Schild mit falschem Limit ist schlechter als keins. Das fehlende
 graue Schild ist ein Hinweis, dass sich `zone:traffic` lohnt.
+
+## Fahrstreifen je Richtung
+
+Manche Straßenarten hängen an den Fahrstreifen je Richtung. In Deutschland gelten außerorts
+100, aber nicht auf Straßen mit mindestens zwei markierten Fahrstreifen **für jede
+Richtung**; dort gilt die Richtgeschwindigkeit 130. Die Tabelle sieht dafür nur `lanes`
+(`lanes=4` auf einer Straße in beide Richtungen steht für 2 + 2).
+
+Sind die Richtungen getaggt, zählt die Richtung mit weniger durchgehenden Fahrstreifen:
+
+| Tags | gezählt |
+|---|---|
+| `lanes:forward=3`, `lanes:backward=1` | 1 je Richtung → 100 |
+| `lanes:forward=2`, `lanes:backward=2` | 2 je Richtung → 130 |
+| `turn:lanes:forward=left\|through`, `turn:lanes:backward=left\|through` | 1 je Richtung → 100 |
+| `oneway=yes`, `turn:lanes=through\|right` | 1 → 100 |
+
+Durchgehend ist ein Fahrstreifen mit `through`, ohne Angabe oder `none`. Abbiegespuren
+(`left`, `right`, `slight_…`) und Einfädelspuren (`merge_to_…`) zählen nicht.
 
 ## Welches Land
 

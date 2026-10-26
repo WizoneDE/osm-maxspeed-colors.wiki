@@ -4,8 +4,9 @@
 
 Where a road has no `maxspeed`, the line stays “missing” (red dashes). In addition a
 **grey sign** shows the limit the law of the country sets for this kind of road, e.g. in
-Germany 50 inside and 100 outside built-up areas. Hovering over it names the country and
-the road type. A tagged `maxspeed` always wins.
+Germany 50 inside and 100 outside built-up areas. Hovering over it names the country, the
+road type and the tags it was recognised by (e.g. “recognised by:
+zone:traffic=DE:rural”). A tagged `maxspeed` always wins.
 
 The grey sign is a hint, not a value: it does not colour the line, and it is no reason not
 to tag `maxspeed`. It can be switched off in the [settings](Settings).
@@ -23,7 +24,7 @@ implementation.
 The table's living-street row also decides what `highway=living_street` without
 `maxspeed` means (see [Signs](Signs#living-streets-per-country)).
 
-Version 0.4.0 contains wiki revision 3108406. The wiki page is checked once a month, see
+Version 0.5.0 contains wiki revision 3108406. The wiki page is checked once a month, see
 [Development](Development).
 
 ## Inside or outside a built-up area: never guessed
@@ -44,6 +45,25 @@ because their limit does not depend on it.
 
 This is deliberate: a grey sign that shows the wrong limit is worse than none. The missing
 grey sign is a hint that `zone:traffic` is worth tagging.
+
+## Lanes per direction
+
+Some road types depend on the lanes per direction. In Germany the limit outside built-up
+areas is 100, but not on roads with at least two marked lanes **in each direction**; there
+the advisory speed 130 applies. For this the table only sees `lanes` (`lanes=4` on a
+two-way road stands for 2 + 2).
+
+Where the directions are tagged, the direction with fewer lanes that go straight on counts:
+
+| Tags | counted |
+|---|---|
+| `lanes:forward=3`, `lanes:backward=1` | 1 per direction → 100 |
+| `lanes:forward=2`, `lanes:backward=2` | 2 per direction → 130 |
+| `turn:lanes:forward=left\|through`, `turn:lanes:backward=left\|through` | 1 per direction → 100 |
+| `oneway=yes`, `turn:lanes=through\|right` | 1 → 100 |
+
+A lane goes straight on with `through`, with no value or with `none`. Turn lanes (`left`,
+`right`, `slight_…`) and merging lanes (`merge_to_…`) do not count.
 
 ## Which country
 

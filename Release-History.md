@@ -4,6 +4,25 @@
 
 Full notes and downloads: [Releases](https://github.com/WizoneDE/osm-maxspeed-colors/releases).
 
+## 0.5.0 (2026-10-26)
+
+**New**
+
+- The tooltip of a grey default sign names the tags the road type was
+  [recognised by](Country-Defaults), e.g. “recognised by: zone:traffic=DE:rural”.
+
+**Fixed**
+
+- [Lanes per direction](Country-Defaults#lanes-per-direction): a two-way road with
+  `lanes=4` but 3 + 1 lanes, or with turn or merging lanes, got the advisory 130 of a road
+  with two lanes in each direction. Now the direction with fewer through lanes counts
+  (`lanes:forward/backward`, `turn:lanes`), and the default is 100.
+
+**Other**
+
+- The sign artwork and the country defaults are in files of their own (`generated/`); the
+  map script is split into named parts. Nothing changes on the map.
+
 ## 0.4.1 (2026-10-26)
 
 - Own icon in the toolbar and in `chrome://extensions`: a road with a speed limit sign.

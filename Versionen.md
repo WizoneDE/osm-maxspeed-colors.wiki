@@ -4,6 +4,26 @@
 
 Vollständige Texte und Downloads: [Releases](https://github.com/WizoneDE/osm-maxspeed-colors/releases).
 
+## 0.5.0 (2026-10-26)
+
+**Neu**
+
+- Der Tooltip eines grauen Standardwert-Schilds nennt die Tags, an denen die Straßenart
+  [erkannt wurde](Standardwerte), z. B. „erkannt an: zone:traffic=DE:rural“.
+
+**Behoben**
+
+- [Fahrstreifen je Richtung](Standardwerte#fahrstreifen-je-richtung): Eine Straße in beide
+  Richtungen mit `lanes=4`, aber 3 + 1 Fahrstreifen oder mit Abbiege- bzw. Einfädelspuren,
+  bekam die Richtgeschwindigkeit 130 einer Straße mit zwei Fahrstreifen je Richtung. Jetzt
+  zählt die Richtung mit weniger durchgehenden Fahrstreifen (`lanes:forward/backward`,
+  `turn:lanes`), der Standardwert ist dann 100.
+
+**Sonstiges**
+
+- Verkehrszeichen und Standardwerte stehen in eigenen Dateien (`generated/`); das
+  Kartenskript ist in benannte Teile gegliedert. Auf der Karte ändert sich nichts.
+
 ## 0.4.1 (2026-10-26)
 
 - Eigenes Icon in der Symbolleiste und in `chrome://extensions`: eine Straße mit Tempo-Schild.
