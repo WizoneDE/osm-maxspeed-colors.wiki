@@ -4,6 +4,10 @@
 
 Vollständige Texte und Downloads: [Releases](https://github.com/WizoneDE/osm-maxspeed-colors/releases).
 
+## 0.4.1 (2026-10-26)
+
+- Eigenes Icon in der Symbolleiste und in `chrome://extensions`: eine Straße mit Tempo-Schild.
+
 ## 0.4.0 (2026-10-25)
 
 **Neu**

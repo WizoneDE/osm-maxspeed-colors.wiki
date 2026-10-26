@@ -4,6 +4,10 @@
 
 Full notes and downloads: [Releases](https://github.com/WizoneDE/osm-maxspeed-colors/releases).
 
+## 0.4.1 (2026-10-26)
+
+- Own icon in the toolbar and in `chrome://extensions`: a road with a speed limit sign.
+
 ## 0.4.0 (2026-10-25)
 
 **New**
